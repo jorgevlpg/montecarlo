@@ -1,36 +1,33 @@
 import random
 import matplotlib.pyplot as plt
 
-// Datos de la inversión
-ahorro_inicial = 10000      
-aportacion_anual = 24000    
-anios_hasta_el_retiro = 30                  
-rendimiento = 0.08          
-riesgo = 0.15               
-simulaciones = 1000         
+# Datos de la inversión
+ahorro_inicial = 10000
+aportacion_anual = 24000
+anios_hasta_el_retiro = 30
+rendimiento = 0.08
+riesgo = 0.15
+simulaciones = 1000
 
-resultados = []            
+resultados = []
 
-// loop de la inversion 
+# loop de la inversion
 for i in range(simulaciones):
     dinero = ahorro_inicial
 
-    
-    for anio in range(anios):
-        
+    for anio in range(anios_hasta_el_retiro):
+
         rendimiento_del_anio = random.gauss(rendimiento, riesgo)
 
-       
         dinero = dinero * (1 + rendimiento_del_anio)
         dinero = dinero + aportacion_anual
 
-    
     resultados.append(dinero)
 
 
 promedio = sum(resultados) / simulaciones
 
-// mejor o peor caso 
+# mejor o peor caso
 peor = min(resultados)
 mejor = max(resultados)
 
